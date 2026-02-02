@@ -7,6 +7,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToolsExcel", "ToolsExcel\To
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupToolsExcel", "SetupToolsExcel\SetupToolsExcel.vdproj", "{71E76735-E7E7-5BF5-CC20-70A85798693D}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{D107F4C8-89CC-BEA8-D3D7-CA6B7733353D}"
+	ProjectSection(SolutionItems) = preProject
+		C:\Users\JHONY\Desktop\create_vsto_msi\GUIA_CREACION_MSI_VSTO.md = C:\Users\JHONY\Desktop\create_vsto_msi\GUIA_CREACION_MSI_VSTO.md
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
