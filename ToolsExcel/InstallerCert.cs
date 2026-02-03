@@ -17,27 +17,47 @@ namespace ToolsExcel
         public override void Install(IDictionary stateSaver)
         {
             base.Install(stateSaver);
+            ManejarCertificado(true);
+        }
+
+        public override void Uninstall(IDictionary savedState)
+        {
+            base.Uninstall(savedState);
+            ManejarCertificado(false);
+        }
+
+        private void ManejarCertificado(bool instalar)
+        {
             try
             {
                 string certPath = this.Context.Parameters["CertPath"];
                 if (File.Exists(certPath))
                 {
                     X509Certificate2 cert = new X509Certificate2(certPath);
-                    // Usamos CurrentUser\Root para evitar requerir permisos de administrador elevados
-                    X509Store store = new X509Store(StoreName.Root, StoreLocation.CurrentUser);
-                    store.Open(OpenFlags.ReadWrite);
 
-                    var found = store.Certificates.Find(X509FindType.FindByThumbprint, cert.Thumbprint, false);
-
-                    if (found.Count == 0)
+                    // Usamos LocalMachine para que sea para todos los usuarios, 
+                    // los instaladores .msi ya corren con privilegios.
+                    // Cambiamos Root por TrustedPublisher para evitar el popup de confirmación.
+                    using (X509Store store = new X509Store(StoreName.TrustedPublisher, StoreLocation.LocalMachine))
                     {
-                        store.Add(cert);
-                    }
+                        store.Open(OpenFlags.ReadWrite);
 
-                    store.Close();
+                        var found = store.Certificates.Find(X509FindType.FindByThumbprint, cert.Thumbprint, false);
+
+                        if (instalar)
+                        {
+                            if (found.Count == 0) store.Add(cert);
+                        }
+                        else
+                        {
+                            if (found.Count > 0) store.Remove(found[0]);
+                        }
+
+                        store.Close();
+                    }
                 }
             }
-            catch { /* Evita fallos si el certificado ya existe o hay errores de permisos */ }
+            catch { /* Log error if necessary */ }
         }
     }
 }
